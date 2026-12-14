@@ -1069,7 +1069,7 @@
     datos.invitados = pref.lista.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const [n, p] = l.split('|').map(x => (x || '').trim()); return { nombre: n, pases: parseInt(p, 10) || 2, mesa: '' }; });
     delete pref.lista; cambio();
   }
-  const QUE = { boda: 'nuestra invitación de boda', xv: 'la invitación a mis XV años', bautizo: 'la invitación a mi bautizo', comunion: 'la invitación a mi primera comunión', babyshower: 'la invitación a nuestro baby shower', cumple: 'la invitación a mi cumpleaños' };
+  const QUE = { boda: 'nuestra invitación de boda', xv: 'la invitación a mis XV años', babyshower: 'la invitación a nuestro baby shower' };
   const msgDe = (e) => `¡Hola {nombre}! ${e === 'boda' ? '💌' : (Invitacion.EVENTOS[e] || {}).emoji || '💌'} Con mucho cariño te compartimos ${QUE[e] || QUE.boda}. Ábrela aquí: {enlace}`;
   const MSGS = Object.keys(QUE).map(msgDe);
   $('#inv-msg').value = pref.msg || msgDe(datos.evento || 'boda');

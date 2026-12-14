@@ -1,4 +1,4 @@
-/* Plantilla: Cielo Tierno — azul cielo pastel, nubes, luna y estrellas colgantes. Para bautizo, primera comunión, baby shower y cumpleaños infantil. */
+/* Plantilla: Cielo Tierno — azul cielo pastel, nubes, luna y estrellas colgantes. Para baby shower. */
 (function () {
   // Cada dibujo con ids propios (si el primero queda oculto, los degradados de los demás siguen funcionando)
   let nUid = 0;
@@ -25,7 +25,7 @@
 
   window.Invitacion.registrar({
     id: 'nube',
-    eventos: ['bautizo', 'babyshower'],
+    eventos: ['babyshower'],
     nombre: 'Cielo Tierno',
     descripcion: 'Azul cielo pastel, nubes, luna y estrellas colgantes.',
     colores: ['#eaf4fb', '#a9cbe6', '#4f7fa8', '#f2cf7c'],

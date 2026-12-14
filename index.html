@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tu Fecha · Invitaciones digitales para boda, XV años, bautizo y más</title>
-<meta name="description" content="Invitaciones digitales para boda, XV años, bautizo, primera comunión, baby shower y cumpleaños: sobre animado, nombre de cada familia, confirmaciones automáticas, plano de mesas y versión en PDF.">
-<meta property="og:title" content="Tu Fecha · Invitaciones digitales para boda, XV años, bautizo y más">
+<title>Tu Fecha · Invitaciones digitales para boda, XV años y baby shower</title>
+<meta name="description" content="Invitaciones digitales para boda, XV años y baby shower: sobre animado, nombre de cada familia, confirmaciones automáticas, plano de mesas y versión en PDF.">
+<meta property="og:title" content="Tu Fecha · Invitaciones digitales para boda, XV años y baby shower">
 <meta property="og:site_name" content="Tu Fecha">
 <meta property="og:description" content="Sobre animado, nombre de cada familia, confirmaciones automáticas, plano de mesas, pase QR y PDF para imprimir. Pide tu demo gratis.">
 <meta property="og:type" content="website">
@@ -337,10 +337,7 @@
 <script src="plantillas/xv-mariposas.js"></script>
 <script src="plantillas/xv-gala.js"></script>
 <script src="plantillas/nube.js"></script>
-<script src="plantillas/paloma.js"></script>
-<script src="plantillas/caliz.js"></script>
 <script src="plantillas/globos.js"></script>
-<script src="plantillas/confeti.js"></script>
 <script src="plantillas/editorial.js"></script>
 <script src="plantillas/hilo.js"></script>
 <script src="plantillas/love.js"></script>
@@ -376,7 +373,7 @@
   // Catálogo de diseños (filtrado por tipo de evento; cada diseño muestra el ejemplo de ese evento)
   const cat = document.getElementById('catalogo');
   const EVS = Invitacion.EVENTOS;
-  const PARA = { boda: 'para mi boda', xv: 'para unos XV años', bautizo: 'para un bautizo', comunion: 'para una primera comunión', babyshower: 'para un baby shower', cumple: 'para un cumpleaños' };
+  const PARA = { boda: 'para mi boda', xv: 'para unos XV años', babyshower: 'para un baby shower' };
   Object.values(Invitacion.plantillas).forEach(p => {
     const t = document.createElement('article'); t.className = 'tarjeta rv'; t.dataset.pl = p.id;
     t.innerHTML = `

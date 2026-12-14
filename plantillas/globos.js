@@ -1,4 +1,4 @@
-/* Plantilla: Globos — baby shower y cumpleaños infantil. Globo aerostático con osito, colores pastel, letras redondas y secciones con bordes ondulados. */
+/* Plantilla: Globos — baby shower. Globo aerostático con osito, colores pastel, letras redondas y secciones con bordes ondulados. */
 (function () {
   let nUid = 0;
   const uniq = (svg) => { nUid++; return svg.replace(/(id="|url\(#)([\w-]+)/g, (m, a, id) => a + id + '-' + nUid); };
@@ -34,7 +34,7 @@
 
   window.Invitacion.registrar({
     id: 'globos',
-    eventos: ['babyshower', 'cumple', 'bautizo'],
+    eventos: ['babyshower'],
     nombre: 'Globos',
     descripcion: 'Alegre y pastel: globo aerostático con osito, letras redondas y secciones de colores.',
     colores: ['#fff6e9', '#ffcfb8', '#bfe6d6', '#d9c8f2'],
