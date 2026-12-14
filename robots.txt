@@ -1,5 +1,5 @@
 # Solo funciona cuando el sitio está en la raíz de un dominio propio (ej. https://tudominio.com/robots.txt).
-# En paucoxd.github.io/invitaciones/ las páginas privadas ya llevan <meta name="robots" content="noindex">.
+# En este sitio las páginas privadas ya llevan <meta name="robots" content="noindex">.
 User-agent: *
 Disallow: /i/
 Disallow: /editor.html
@@ -11,4 +11,4 @@ Disallow: /invitacion.html
 Disallow: /servidor/
 Allow: /
 
-Sitemap: https://paucoxd.github.io/invitaciones/sitemap.xml
+Sitemap: https://tufecha.draguz.com/sitemap.xml

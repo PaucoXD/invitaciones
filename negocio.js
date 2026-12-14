@@ -37,7 +37,7 @@ window.NEGOCIO = {
 
   // Dirección pública de tu sitio (termina en /). Cuando tengas dominio propio cámbiala, por ejemplo:
   // sitio: 'https://tudominio.com/',   (manual, sección 4.5)
-  sitio: 'https://paucoxd.github.io/invitaciones/',
+  sitio: 'https://tufecha.draguz.com/',
   // Almacén de fotos (opcional, recomendado): las fotos de los pedidos y de las invitaciones se suben a un
   // servidor de fotos y los pedidos abren al instante. Usa Cloudinary (recomendado) o Supabase. Manual, sección 2.4.
   fotos: { cloudinaryCloud: 'zmmwt2zw', cloudinaryPreset: 'yp8lispy', supabaseUrl: '', supabaseKey: '', bucket: 'fotos' },
