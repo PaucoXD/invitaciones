@@ -11,4 +11,4 @@ Disallow: /invitacion.html
 Disallow: /servidor/
 Allow: /
 
-Sitemap: https://invitaciones.draguz.com/sitemap.xml
+Sitemap: https://tufecha.draguz.com/sitemap.xml
