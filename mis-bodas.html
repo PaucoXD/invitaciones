@@ -119,7 +119,7 @@
   function demoPedidos() {
     const h = (n) => new Date(Date.now() - n * 36e5).toISOString(), f = (n) => { const d = hoy(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
     return [
-      { recibido: h(3), pedido: '261001-a1b2', cliente: 'Claudia Herrera', tel: '3312345678', evento: 'XV años', nombres: 'XV años de Sofía', fecha: f(120), plantilla: 'princesa', paquete: 'Premium', estado: 'Nuevo', pago: 'Comprobante recibido', comprobante: '#' },
+      { recibido: h(3), pedido: '261001-a1b2', cliente: 'Claudia Herrera', tel: '3312345678', evento: 'Baby shower', nombres: 'Baby shower de Emilia', fecha: f(120), plantilla: 'globos', paquete: 'Premium', estado: 'Nuevo', pago: 'Comprobante recibido', comprobante: '#' },
       { recibido: h(50), pedido: '260929-c3d4', cliente: 'Ana Pérez', tel: '5512345678', evento: 'Boda', nombres: 'Ana & Luis', fecha: f(34), plantilla: 'vino', paquete: 'Personalizada', estado: 'Abierto', pago: 'Pagado' }
     ];
   }

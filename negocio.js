@@ -94,8 +94,7 @@ window.NEGOCIO = {
     ['¿Cómo confirman mis invitados?', 'Desde la invitación, con un botón. En el paquete Premium las confirmaciones llegan solas a tu panel, donde ves quién va, cuántas personas y quién falta.'],
     ['¿Y los invitados que no usan internet?', 'Incluimos una versión en PDF para imprimir o mandar por WhatsApp, con su nombre y un código QR.'],
     ['¿Cómo pago?', 'Con un anticipo del {anticipo} por transferencia o depósito para apartar, y el resto al entregarte tu invitación.'],
-    ['¿También hacen XV años?', 'Sí. Tenemos diseños especiales para XV años (Princesa Rosa, Mariposas Lila y Noche de Gala) con las mismas funciones: sobre animado, nombre de cada familia, confirmaciones, mesas y PDF.'],
-    ['¿Hacen bautizos, primera comunión, baby shower o cumpleaños?', 'Sí. Tenemos diseños para cada evento con su propio estilo: Paloma y Cáliz para bautizo y primera comunión, Globos y Cielo Tierno para baby shower, Confeti para cumpleaños con las mismas funciones: sobre, nombre de cada familia, confirmaciones y PDF.']
+    ['¿Hacen baby shower?', 'Sí. Tenemos diseños especiales para baby shower (Globos y Cielo Tierno) con las mismas funciones: sobre, nombre de cada familia, confirmaciones y PDF.']
   ]
 };
 

@@ -59,26 +59,10 @@
       padres: 'Padres de la novia', recibe: 'los novios', contactos: ['', ''], honor: 'Novios', fiesta: 'la boda', etqNombre: '',
       familia: ['Con la bendición de Dios y de nuestros padres', 'tenemos el honor de invitarte a celebrar la unión de nuestras vidas'], historia: 'Nuestra historia', despedida: 'Gracias por ser parte de nuestra historia',
       itinerario: [['17:00', 'Ceremonia religiosa', 'iglesia'], ['19:00', 'Cóctel de bienvenida', 'copa'], ['20:30', 'Cena', 'cena'], ['22:00', '¡A bailar!', 'musica']], lugares: ['Ceremonia', 'Recepción'] },
-    xv: { nombre: 'XV años', mio: 'mis XV años', emoji: '👑', voz: 'yo', plantilla: 'princesa', intro: 'Mis XV años', sello: 'XV', del: 'los XV años de {n}', cal: 'XV años de {n}', titulo: '{n} · Mis XV años', og: '{n} · ¡Mis XV años!',
-      padres: 'Mis padres', recibe: '{n}', contactos: ['Mamá', 'Papá'], honor: 'Mesa de honor', fiesta: 'la fiesta', etqNombre: 'Nombre de la quinceañera',
-      familia: ['Con la bendición de Dios y de mis padres', 'tengo el honor de invitarte a celebrar mis quince años'], historia: 'Mis momentos', despedida: 'Gracias por acompañarme en este día tan especial',
-      itinerario: [['18:00', 'Misa de acción de gracias', 'iglesia'], ['20:00', 'Recepción', 'copa'], ['20:45', 'Vals', 'corona'], ['21:30', 'Cena', 'cena'], ['22:30', '¡A bailar!', 'musica']], lugares: ['Misa', 'Recepción'] },
-    bautizo: { nombre: 'Bautizo', mio: 'mi bautizo', emoji: '🕊️', voz: 'yo', plantilla: 'paloma', intro: 'Mi bautizo', del: 'el bautizo de {n}', cal: 'Bautizo de {n}', titulo: '{n} · Mi bautizo', og: '{n} · ¡Mi bautizo!',
-      padres: 'Mis papás', recibe: '{n} y sus papás', contactos: ['Mamá', 'Papá'], honor: 'Mesa principal', fiesta: 'la celebración', etqNombre: 'Nombre del bebé',
-      familia: ['Con la bendición de Dios y el amor de mis papás', 'te invito a celebrar mi bautizo'], historia: 'Mis primeros momentos', despedida: 'Gracias por acompañarme en este día tan especial',
-      itinerario: [['12:00', 'Misa de bautizo', 'iglesia'], ['14:00', 'Recepción', 'copa'], ['15:00', 'Comida', 'cena'], ['17:00', 'Pastel', 'pastel']], lugares: ['Misa', 'Recepción'] },
-    comunion: { nombre: 'Primera comunión', mio: 'mi primera comunión', emoji: '✨', voz: 'yo', plantilla: 'caliz', intro: 'Mi primera comunión', del: 'la primera comunión de {n}', cal: 'Primera comunión de {n}', titulo: '{n} · Mi primera comunión', og: '{n} · ¡Mi primera comunión!',
-      padres: 'Mis papás', recibe: '{n}', contactos: ['Mamá', 'Papá'], honor: 'Mesa principal', fiesta: 'la celebración', etqNombre: 'Nombre de quien hace su primera comunión',
-      familia: ['Con la bendición de Dios y de mis papás', 'te invito a celebrar mi primera comunión'], historia: 'Mis momentos', despedida: 'Gracias por acompañarme en este día tan especial',
-      itinerario: [['11:00', 'Misa de primera comunión', 'iglesia'], ['13:30', 'Recepción', 'copa'], ['14:30', 'Comida', 'cena'], ['16:30', 'Pastel', 'pastel']], lugares: ['Misa', 'Recepción'] },
     babyshower: { nombre: 'Baby shower', mio: 'nuestro baby shower', emoji: '🍼', voz: 'nos', plantilla: 'globos', intro: 'Baby shower', del: 'el baby shower de {n}', cal: 'Baby shower de {n}', titulo: 'Baby shower de {n}', og: '¡Baby shower de {n}!',
       padres: 'Los papás', recibe: 'los papás', contactos: ['Mamá', 'Papá'], honor: 'Mesa de los papás', fiesta: 'el baby shower', etqNombre: 'Nombre del bebé (o de la mamá)',
       familia: ['Con mucha ilusión', 'te invitamos a celebrar la próxima llegada de nuestro bebé'], historia: 'Esperándote', despedida: 'Gracias por celebrar con nosotros la llegada de nuestro bebé',
       itinerario: [['16:00', 'Bienvenida', 'copa'], ['17:00', 'Juegos', 'corazon'], ['18:00', 'Abrir regalos', 'regalo'], ['18:30', 'Pastel', 'pastel']], lugares: ['Lugar', ''] },
-    cumple: { nombre: 'Cumpleaños', mio: 'mi cumpleaños', emoji: '🎂', voz: 'yo', plantilla: 'confeti', intro: '¡Celebremos!', del: 'el cumpleaños de {n}', cal: 'Cumpleaños de {n}', titulo: '{n} · Mi cumpleaños', og: '¡Cumpleaños de {n}!',
-      padres: 'Con cariño de', recibe: '{n}', contactos: ['Festejado', 'Organización'], honor: 'Mesa principal', fiesta: 'la fiesta', etqNombre: 'Nombre del festejado',
-      familia: ['¡Vamos a celebrar!', 'te invito a festejar conmigo un año más de vida'], historia: 'Mis momentos', despedida: 'Gracias por celebrar conmigo',
-      itinerario: [['20:00', 'Recepción', 'copa'], ['21:00', 'Cena', 'cena'], ['22:00', 'Pastel', 'pastel'], ['22:30', '¡A bailar!', 'musica']], lugares: ['Fiesta', ''] }
   };
   const ev = (d) => EVENTOS[d && d.evento] || EVENTOS.boda;
   /** ¿Lleva un solo nombre (todo menos la boda)? */

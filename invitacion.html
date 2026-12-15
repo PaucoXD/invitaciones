@@ -13,8 +13,7 @@
     invitacion.html                         → boda de ejemplo
     invitacion.html?b=valeria-santiago      → carga bodas/valeria-santiago.js
     invitacion.html?plantilla=boho          → cambia la plantilla
-    invitacion.html?plantilla=princesa      → XV años de ejemplo (princesa, mariposas, gala)
-    invitacion.html?plantilla=nube&evento=bautizo → ejemplo de otro tipo de evento
+    invitacion.html?plantilla=nube&evento=babyshower → ejemplo de otro tipo de evento
     &invitado=Familia%20López&pases=4       → personaliza para cada invitado
 -->
 <script src="negocio.js" onerror="window.NEGOCIO={}"></script>
@@ -27,19 +26,12 @@
 <script src="plantillas/dorada.js"></script>
 <script src="plantillas/vino.js"></script>
 <script src="plantillas/botanica.js"></script>
-<script src="plantillas/xv-princesa.js"></script>
-<script src="plantillas/xv-mariposas.js"></script>
-<script src="plantillas/xv-gala.js"></script>
 <script src="plantillas/nube.js"></script>
-<script src="plantillas/paloma.js"></script>
-<script src="plantillas/caliz.js"></script>
 <script src="plantillas/globos.js"></script>
-<script src="plantillas/confeti.js"></script>
 <script src="plantillas/editorial.js"></script>
 <script src="plantillas/hilo.js"></script>
 <script src="plantillas/love.js"></script>
 <script src="bodas/ejemplo.js"></script>
-<script src="bodas/ejemplo-xv.js"></script>
 <script src="bodas/ejemplos-eventos.js"></script>
 </head>
 <body>
@@ -88,7 +80,7 @@
     s.onerror = function () { document.body.innerHTML = '<p style="font-family:sans-serif;padding:40px;text-align:center">No se encontró la invitación “' + slug + '”.</p>'; };
     document.head.appendChild(s);
   } else {
-    // Ejemplo según el tipo de evento (?evento=bautizo) o el primero del diseño elegido
+    // Ejemplo según el tipo de evento (?evento=babyshower) o el primero del diseño elegido
     var pl = Invitacion.plantillas[q.get('plantilla')];
     var ev = q.get('evento') || (pl && pl.eventos && pl.eventos[0]) || 'boda';
     if (pl && pl.eventos && pl.eventos.indexOf(ev) < 0) ev = pl.eventos[0];

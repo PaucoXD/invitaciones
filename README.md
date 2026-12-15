@@ -1,6 +1,6 @@
 # Estudio de Invitaciones Digitales
 
-Sistema para hacer invitaciones digitales de **boda, XV años, bautizo, primera comunión, baby shower y cumpleaños** **sin tocar código**: eliges un diseño,
+Sistema para hacer invitaciones digitales de **boda y baby shower** **sin tocar código**: eliges un diseño,
 llenas un formulario y descargas la invitación lista para publicar.
 
 ## Qué hay aquí
@@ -19,12 +19,11 @@ llenas un formulario y descargas la invitación lista para publicar.
 | `editor.html` | **El editor.** Formulario + vista previa en vivo + descarga. |
 | `invitacion.html` | Muestra una invitación (`?plantilla=boho`, `?b=nombre-de-boda`). |
 | `demos/` | Un archivo de demostración por diseño, listo para enviar a clientes. |
-| `plantillas/` | 6 diseños de boda (Vino y Olivo, Floral Romántica, Rústica Campestre, Boho Terracota, Elegante Negro y Dorado, Jardín Botánico) 3 de XV años (Princesa Rosa, Mariposas Lila, Noche de Gala) y 5 para otros eventos: Paloma (bautizo, comunión), Cáliz (comunión, bautizo), Globos (baby shower, cumpleaños infantil, bautizo), Cielo Tierno (bautizo, baby shower) y Confeti (cumpleaños). Además, 7 diseños **Editorial** de boda (Café, Navy, Vino, Terracota, Salvia, Esmeralda y Artesanal): fotos como protagonistas, bordes de papel rasgado, monograma, calendario del mes y reproductor de música (`plantillas/editorial.js`). También 3 diseños **Hilo** (Vino, Azul, Olivo): un hilo curvo que une la fecha y el itinerario, tira de días con corazón y bandas de borde ondulado (`plantillas/hilo.js`), y 3 diseños **Love** (Rojo, Negro, Rosa): tipográficos, con LOVE gigante, fecha en números enormes y fotos polaroid (`plantillas/love.js`). Cada diseño dice para qué eventos sirve (`eventos`); los de boda y XV son solo para su evento. |
+| `plantillas/` | 6 diseños de boda (Vino y Olivo, Floral Romántica, Rústica Campestre, Boho Terracota, Elegante Negro y Dorado, Jardín Botánico) y 2 para baby shower: Globos y Cielo Tierno. |
 | `plantillas/adornos/` | Aquí van tus ilustraciones PNG propias (ver `LEEME.md`). |
 | `motor/` | El código compartido (no necesitas abrirlo). |
 | `bodas/ejemplo.js` | Datos de la boda ficticia de ejemplo. |
-| `bodas/ejemplo-xv.js` | Datos de unos XV años ficticios de ejemplo. |
-| `bodas/ejemplos-eventos.js` | Ejemplos de bautizo, primera comunión, baby shower y cumpleaños. |
+| `bodas/ejemplos-eventos.js` | Ejemplo de baby shower. |
 
 ## Tu página de ventas
 
@@ -40,7 +39,7 @@ Manda `pedido.html` (botón **📝 Formulario para cliente** en Mis bodas). El c
 **Mis bodas → Pedidos de clientes** y con **✎ Abrir en el editor** se abre ya lleno. Las fotos quedan en tu Google
 Drive (carpeta *Pedidos de invitaciones*). Requiere el código de Google versión 4 (vuelve a pegarlo y crea una
 nueva versión; acepta el permiso de Drive). Sin Google Sheets, el cliente comparte el archivo por WhatsApp y tú
-lo abres con **📂 Abrir**. Enlaces útiles: `pedido.html?evento=xv`, `pedido.html?plantilla=gala&paquete=Premium`.
+lo abres con **📂 Abrir**. Enlaces útiles: `pedido.html?evento=babyshower`, `pedido.html?plantilla=floral&paquete=Premium`.
 
 ## Cómo hacer una invitación para un cliente
 
@@ -55,19 +54,11 @@ lo abres con **📂 Abrir**. Enlaces útiles: `pedido.html?evento=xv`, `pedido.h
 
 ## Otros eventos
 
-En el editor, arriba de los diseños, elige el evento: Boda, XV años, Bautizo, Primera comunión, Baby shower o
-Cumpleaños. Los textos, el formulario, los mensajes de WhatsApp, el PDF y el libro de recuerdos se adaptan solos
-(un solo nombre, "Mi bautizo", "¿Me acompañarás?"…). Los tipos de evento están en `motor/invitacion.js` (`EVENTOS`):
+En el editor, arriba de los diseños, elige el evento: Boda o Baby shower. Los textos, el formulario, los mensajes de WhatsApp, el PDF y el libro de recuerdos se adaptan solos
+(un solo nombre, "Te invitamos", "¿Me acompañarás?"…). Los tipos de evento están en `motor/invitacion.js` (`EVENTOS`):
 para agregar uno nuevo basta con agregarlo ahí y poner su clave en `eventos` de los diseños que le sirvan.
-Demos: `invitacion.html?plantilla=paloma&evento=bautizo`, `plantilla=caliz&evento=comunion`, `plantilla=globos&evento=babyshower`, `plantilla=confeti&evento=cumple`.
-
-## XV años
-
-En el editor, arriba de los diseños, elige **👑 XV años**. Aparecen los diseños de XV (Princesa Rosa, Mariposas Lila,
-Noche de Gala) y el formulario cambia: un solo nombre (la quinceañera), textos en primera persona ("Mis XV años",
-"Mis padres", "¿Me acompañarás?"), padrinos y chambelanes, contactos de mamá y papá e íconos de corona, zapatilla,
-mariposa y estrella para el itinerario. Todo lo demás (sobre, invitados, mesas, confirmaciones, panel, PDF) funciona igual.
-Demos: `invitacion.html?plantilla=princesa` (o `mariposas`, `gala`) y `demos/princesa.html`.
+Demos: `invitacion.html?plantilla=globos&evento=babyshower`, `plantilla=nube&evento=babyshower`.
+XV años, bautizo, primera comunión y cumpleaños se quitaron a propósito (el público del negocio es Testigo de Jehová).
 
 ## Invitados y mesas
 
@@ -99,7 +90,7 @@ arma uno con mensajes ficticios para enseñarlo a tus clientes.
 Aviso corto que se manda meses antes: en el editor, sección **Aparta la fecha**. Usa la misma plantilla pero solo
 muestra portada, el aviso, la cuenta regresiva y el botón para agendar (`exportarHTML(datos, { aparta: true })`).
 Descarga la página (`…-aparta-la-fecha.html`), una imagen vertical 1080×1920 para estados (`Invitacion.pdf.aparta`)
-y copia el mensaje para WhatsApp. Vista previa: `invitacion.html?aparta=1&plantilla=paloma&evento=bautizo`.
+y copia el mensaje para WhatsApp. Vista previa: `invitacion.html?aparta=1&plantilla=globos&evento=babyshower`.
 
 ## Video para estados (paquete)
 
