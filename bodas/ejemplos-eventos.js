@@ -1,4 +1,4 @@
-// Datos de ejemplo de los demás tipos de evento (ficticios). La boda está en ejemplo.js y los XV en ejemplo-xv.js.
+// Datos de ejemplo de los demás tipos de evento (ficticios). La boda está en ejemplo.js.
 (function () {
   const lugar = (tipo, hora, nombre, direccion, icono) => ({ tipo, hora, nombre, direccion, mapa: '', icono });
   const it = (l) => l.map(([hora, evento, icono, detalle]) => ({ hora, evento, detalle: detalle || '', icono }));
@@ -24,5 +24,5 @@
 
   };
   /** Ejemplo para cualquier tipo de evento */
-  window.ejemploDe = (ev) => ev === 'xv' ? window.INVITACION_XV : ev && ev !== 'boda' ? window.EJEMPLOS[ev] : window.INVITACION;
+  window.ejemploDe = (ev) => ev && ev !== 'boda' ? window.EJEMPLOS[ev] : window.INVITACION;
 })();

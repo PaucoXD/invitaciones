@@ -237,7 +237,7 @@
       ${error ? `<p class="error">${esc(error)}</p>` : ''}
       ${viejo ? '<p class="error">El código de Google Sheets es de una versión anterior. Quien hizo la invitación debe actualizarlo (manual, sección "Pase de entrada").</p>' : ''}
       ${N.hojaConfirmaciones ? '' : `<label>Dirección de la app de Google<input id="u" type="url" value="${esc(cfg.url)}" placeholder="https://script.google.com/…/exec"></label>`}
-      <label>Código del evento<input id="e-b" autocapitalize="none" value="${esc(cfg.boda)}" placeholder="sofia-xv-ab12"></label>
+      <label>Código del evento<input id="e-b" autocapitalize="none" value="${esc(cfg.boda)}" placeholder="valeria-y-santiago-ab12"></label>
       <label>Clave<input id="e-k" autocapitalize="none" value="" placeholder="Clave del panel"></label>
       <button class="b pri" type="submit">Entrar</button>
       <p style="text-align:center;margin-top:14px;font-size:14px"><a href="?demo=1${MESAS ? '&modo=mesas' : ''}" style="color:var(--accent)">Probar con un ejemplo</a></p>

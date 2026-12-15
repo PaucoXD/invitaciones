@@ -120,7 +120,7 @@
   <a class="sub" href="#invitados">Invitados</a>
   <a class="sub" href="#mesas">Paquete Mesas</a>
   <a class="sub" href="#confirmaciones">Confirmaciones automáticas</a>
-  <a class="sub" href="#xv">XV años y otros eventos</a>
+  <a class="sub" href="#xv">Baby shower</a>
   <a class="sub" href="#acceso">Pase de entrada con QR</a>
   <a class="sub" href="#libro">Libro de recuerdos</a>
   <a class="sub" href="#aparta">Aparta la fecha</a>
@@ -256,7 +256,7 @@
     <li>Cuando veas el dinero en tu banco, toca <span class="btn">✓ Marcar pagado</span>.</li>
     <li><span class="btn">💳 Enlace de pago</span> abre WhatsApp con un enlace para que el cliente pague o suba su comprobante después.</li>
   </ul>
-  <div class="caja tip"><b>Enlaces que puedes mandar</b><code>pedido.html?evento=xv</code> (empieza en XV años) · <code>pedido.html?plantilla=gala</code> (con el diseño ya elegido) · <code>pedido.html?paquete=Premium</code> (con el paquete elegido).</div>
+  <div class="caja tip"><b>Enlaces que puedes mandar</b><code>pedido.html?evento=babyshower</code> (empieza en baby shower) · <code>pedido.html?plantilla=floral</code> (con el diseño ya elegido) · <code>pedido.html?paquete=Premium</code> (con el paquete elegido).</div>
   <div class="caja ojo"><b>Actualiza tu código de Google (versión 13)</b>Para recibir pedidos, usar el pase de entrada con QR, ver quién abrió cada invitación y recibir comprobantes de pago, copia otra vez el código desde el editor (sección Confirmaciones automáticas), pégalo en Apps Script y ve a <b>Implementar → Administrar implementaciones → ✏️ → Versión: Nueva versión → Implementar</b>. Google te pedirá <b>permiso para usar tu Drive</b> (ahí guarda las fotos): acéptalo. La dirección no cambia.</div>
   <div class="caja ojo"><b>¿El pedido no abre?</b>Revisa que en <b>Mis bodas</b> no salga el aviso amarillo de versión (si sale, tu Google sigue con el código viejo: falta elegir <b>Nueva versión</b> al implementar). Si ya tienes la versión 13 y sigue fallando, usa el botón <b>⬇ Archivo</b> del pedido en Mis bodas (descarga el pedido de tu Drive) y ábrelo en el editor con <b>📂 Abrir</b>. Para ver el error: en Apps Script, arriba, elige la función <code>probarPedido</code> y toca <b>▶ Ejecutar</b>. Si pide permisos, acéptalos. Abajo aparece el resultado: “✓ Pedido … KB” o el error exacto.</div>
   <div class="caja tip"><b>¿Sin Google Sheets?</b>El formulario también funciona: al final el cliente toca <b>Compartir archivo por WhatsApp</b> (o lo descarga) y te lo manda. Tú lo abres en el editor con <span class="btn">📂 Abrir</span>.</div>
@@ -278,7 +278,7 @@
   <div class="caja tip"><b>Guardado automático</b>El editor recuerda lo último que hiciste en ese navegador (dice "guardado en este navegador"). Pero si subes muchas fotos puede no caber, y si limpias el navegador se pierde. <b>El respaldo real es "Guardar datos".</b></div>
 
   <h3 id="secciones">3.2 Las secciones del formulario</h3>
-  <p>Arriba eliges el tipo de evento (boda, XV años o baby shower) y el <b>diseño</b> (puedes cambiarlo cuando quieras; los datos se conservan). Luego abre cada sección:</p>
+  <p>Arriba eliges el tipo de evento (boda o baby shower) y el <b>diseño</b> (puedes cambiarlo cuando quieras; los datos se conservan). Luego abre cada sección:</p>
   <table>
     <tr><th>Sección</th><th>Qué llenar</th></tr>
     <tr><td>Pareja y fecha</td><td>Nombres, iniciales del sello, fecha, hora, zona horaria (para la cuenta regresiva) y ciudad.</td></tr>
@@ -344,13 +344,13 @@
   <div class="caja ojo"><b>Si cambias la lista de invitados</b>Vuelve a dar clic en "Sincronizar lista de invitados".</div>
   <p>Cuando un invitado confirma, ve "¡Gracias, Familia López! Registramos tu confirmación…" y la respuesta aparece en el panel de los novios y en Mis bodas.</p>
 
-  <h3 id="xv">3.7 XV años y baby shower</h3>
+  <h3 id="xv">3.7 Baby shower</h3>
   <p>Se hacen en el mismo editor con todas las mismas funciones (sobre, nombre de cada familia, confirmaciones, mesas, pase QR, PDF y libro de recuerdos).</p>
   <ol class="pasos">
-    <li>Arriba de los diseños elige el evento: <span class="btn">💍 Boda</span> <span class="btn">👑 XV años</span> <span class="btn">🍼 Baby shower</span>. Aparecen solo los diseños que sirven para ese evento y se elige su diseño principal (<b>Globos</b> para baby shower). Los diseños de boda y de XV quedan solo para su evento.</li>
+    <li>Arriba de los diseños elige el evento: <span class="btn">💍 Boda</span> <span class="btn">🍼 Baby shower</span>. Aparecen solo los diseños que sirven para ese evento y se elige su diseño principal (<b>Globos</b> para baby shower). Los diseños de boda quedan solo para bodas.</li>
     <li>Si vas a empezar de cero, toca <span class="btn">Nueva</span> <b>después</b> de elegir el evento: se llena con su programa del día típico (bienvenida, juegos, regalos…).</li>
-    <li>En vez de novia y novio escribes <b>un solo nombre</b> (la quinceañera o el bebé). Los textos cambian solos: "Mis XV años", "¿Me acompañarás?", "Mis papás"… En el baby shower hablan los papás ("Te invitamos", "¿Nos acompañarás?").</li>
-    <li><b>Padres y padrinos:</b> el primer cuadro es para los papás; en padrinos agregas los que quieras (chambelanes, de anillos…).</li>
+    <li>En vez de novia y novio escribes <b>un solo nombre</b> (el bebé o la mamá). Los textos cambian solos y hablan los papás ("Te invitamos", "¿Nos acompañarás?").</li>
+    <li><b>Padres y padrinos:</b> el primer cuadro es para los papás; en padrinos agregas los que quieras (si los hay).</li>
   </ol>
   <div class="caja tip"><b>Todo se adapta</b>Los mensajes de WhatsApp ("confirmo mi asistencia al baby shower de Emilia 🍼"), el título de la invitación, el PDF, el libro de recuerdos, el mensaje para mandar los enlaces y el panel. En Mis bodas aparecen como "XV años de Sofía", "Baby shower de Emilia", etc.</div>
   <div class="caja ojo"><b>¿Ya llenaste datos de otro evento?</b>Si cambias de evento, los textos que no habías cambiado se pasan solos al nuevo evento. Revisa todo antes de enviar.</div>
@@ -378,7 +378,7 @@
   <div class="caja tip"><b>El plano</b>Sale si el evento tiene activado el paquete de <b>Mesas</b> y tocaste <b>Sincronizar lista de invitados</b> (o el botón de copiar acceso, que sincroniza solo). Si cambias el plano, vuelve a sincronizar. Necesita el código de Google versión 12.</div>
 
   <h3 id="libro">3.9 Libro de recuerdos (paquete)</h3>
-  <p>Después del evento, un PDF con el diseño de la invitación que junta todo lo que escribieron los invitados: un regalo bonito para los novios o la quinceañera, que se puede mandar o imprimir.</p>
+  <p>Después del evento, un PDF con el diseño de la invitación que junta todo lo que escribieron los invitados: un regalo bonito para los novios o los papás, que se puede mandar o imprimir.</p>
   <ol class="pasos">
     <li>Abre el evento en el editor (<span class="btn">📂 Abrir</span> con sus datos guardados).</li>
     <li>Sección <b>Libro de recuerdos</b> → <span class="btn">📖 Descargar libro de recuerdos</span>.</li>

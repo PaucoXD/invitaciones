@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tu Fecha · Invitaciones digitales para boda, XV años y baby shower</title>
-<meta name="description" content="Invitaciones digitales para boda, XV años y baby shower: sobre animado, nombre de cada familia, confirmaciones automáticas, plano de mesas y versión en PDF.">
-<meta property="og:title" content="Tu Fecha · Invitaciones digitales para boda, XV años y baby shower">
+<title>Tu Fecha · Invitaciones digitales para boda y baby shower</title>
+<meta name="description" content="Invitaciones digitales para boda y baby shower: sobre animado, nombre de cada familia, confirmaciones automáticas, plano de mesas y versión en PDF.">
+<meta property="og:title" content="Tu Fecha · Invitaciones digitales para boda y baby shower">
 <meta property="og:site_name" content="Tu Fecha">
 <meta property="og:description" content="Sobre animado, nombre de cada familia, confirmaciones automáticas, plano de mesas, pase QR y PDF para imprimir. Pide tu demo gratis.">
 <meta property="og:type" content="website">
@@ -333,9 +333,6 @@
 <script src="plantillas/dorada.js"></script>
 <script src="plantillas/vino.js"></script>
 <script src="plantillas/botanica.js"></script>
-<script src="plantillas/xv-princesa.js"></script>
-<script src="plantillas/xv-mariposas.js"></script>
-<script src="plantillas/xv-gala.js"></script>
 <script src="plantillas/nube.js"></script>
 <script src="plantillas/globos.js"></script>
 <script src="plantillas/editorial.js"></script>
@@ -351,7 +348,7 @@
 
   // Textos del negocio
   document.querySelectorAll('[data-n]').forEach(e => { const v = N[e.dataset.n]; if (v) e.textContent = v; });
-  if (N.marca) document.title = `${N.marca} · Invitaciones digitales para boda, XV años y más`;
+  if (N.marca) document.title = `${N.marca} · Invitaciones digitales para boda y baby shower`;
   // Datos estructurados para Google: negocio, paquetes y preguntas frecuentes
   const sitio = (N.sitio || location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, ''));
   const ld = [{
@@ -373,7 +370,7 @@
   // Catálogo de diseños (filtrado por tipo de evento; cada diseño muestra el ejemplo de ese evento)
   const cat = document.getElementById('catalogo');
   const EVS = Invitacion.EVENTOS;
-  const PARA = { boda: 'para mi boda', xv: 'para unos XV años', babyshower: 'para un baby shower' };
+  const PARA = { boda: 'para mi boda', babyshower: 'para un baby shower' };
   Object.values(Invitacion.plantillas).forEach(p => {
     const t = document.createElement('article'); t.className = 'tarjeta rv'; t.dataset.pl = p.id;
     t.innerHTML = `
