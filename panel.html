@@ -82,6 +82,20 @@
   .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:30px;transition:transform .3s;z-index:9}
   .toast.ver{transform:translate(-50%,0)}
   .fila.simple{grid-template-columns:1fr auto}
+  .voto{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:10px;vertical-align:middle}
+  .voto.nino{background:#e3effa;color:#3f6f9c}.voto.nina{background:#fbe6ee;color:#a2466a}
+  .rev-equipos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .rev-eq{border-radius:14px;padding:18px;text-align:center;border:1px solid var(--line)}
+  .rev-eq.nino{background:#e9f2fb;color:#3f6f9c}.rev-eq.nina{background:#fcebf1;color:#a2466a}
+  .rev-eq small{display:block;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+  .rev-eq b{display:block;font-size:42px;line-height:1.1}
+  .rev-pista{margin:12px 0 18px}
+  .rev-boton{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .rev-boton p{margin-bottom:12px;color:var(--muted)}.rev-boton p b{color:var(--ink)}
+  .rev-b.nino{background:#7fb0de;border-color:#7fb0de;color:#fff}.rev-b.nina{background:#ee9db8;border-color:#ee9db8;color:#fff}
+  .rev-hecha{border-radius:14px;padding:16px;margin-bottom:14px;color:#fff;text-align:center}
+  .rev-hecha.nino{background:#7fb0de}.rev-hecha.nina{background:#ee9db8}
+  .rev-hecha p{font-size:20px}
   @media (max-width:760px){
     .fila.simple{grid-template-columns:1fr auto!important;grid-template-areas:none!important}
     .tarjetas{grid-template-columns:repeat(2,1fr)}
@@ -102,8 +116,8 @@
   const q = new URLSearchParams(location.search);
   const N = window.NEGOCIO || {};
   // "XV años de Sofía" → "los XV años de Sofía"; "Bautizo de Mateo" → "el bautizo de Mateo"; "Ana & Luis" → "la boda de Ana & Luis"
-  const ART = { 'XV años': 'los XV años', 'Bautizo': 'el bautizo', 'Primera comunión': 'la primera comunión', 'Baby shower': 'el baby shower', 'Cumpleaños': 'el cumpleaños' };
-  const delEvento = (n) => { const m = /^(XV años|Bautizo|Primera comunión|Baby shower|Cumpleaños) de (.+)$/.exec(n || ''); return m ? `${ART[m[1]]} de ${m[2]}` : 'la boda de ' + (n || 'los novios'); };
+  const ART = { 'XV años': 'los XV años', 'Bautizo': 'el bautizo', 'Primera comunión': 'la primera comunión', 'Baby shower': 'el baby shower', 'Cumpleaños': 'el cumpleaños', 'Revelación de sexo': 'la revelación de sexo' };
+  const delEvento = (n) => { const m = /^(XV años|Bautizo|Primera comunión|Baby shower|Cumpleaños|Revelación de sexo) de (.+)$/.exec(n || ''); return m ? `${ART[m[1]]} de ${m[2]}` : 'la boda de ' + (n || 'los novios'); };
   const CLAVE_SESION = 'panel-confirmaciones';
   let guardada = {}; try { guardada = JSON.parse(localStorage.getItem(CLAVE_SESION)) || {}; } catch (e) {}
   // Si el enlace trae datos se usan; si no, los que se guardaron en este celular
@@ -139,11 +153,13 @@
       { Fecha: new Date(h - 2e6).toISOString(), Tipo: 'cancion', Invitado: 'Familia López', Mensaje: 'La Bikina — Luis Miguel' },
       { Fecha: new Date(h - 1e6).toISOString(), Tipo: 'cancion', Invitado: 'Diego', Mensaje: 'Vivir mi vida — Marc Anthony' },
       { Fecha: new Date(h - 9e5).toISOString(), Tipo: 'cancion', Invitado: 'Ana', Mensaje: 'La Bikina — Luis Miguel' });
+    if (q.get('evento') === 'revelacion') [[0, 'nina'], [1, 'nino'], [3, 'nina'], [5, 'nino'], [6, 'nina'], [7, 'nina'], [9, 'nino'], [10, 'nina']]
+      .forEach(([i, v], k) => confirmaciones.push({ Fecha: new Date(h - (9 - k) * 36e5).toISOString(), Tipo: 'voto', Invitado: fam[i], Mensaje: v }));
     const vistas = [0, 1, 2, 3, 5, 6, 7, 9, 10].map((i, k) => ({ Boda: 'demo', Invitado: fam[i], 'Primera vez': new Date(h - (9 - k) * 36e5 * 10).toISOString(), 'Última vez': new Date(h - k * 36e5 * 3).toISOString(), Veces: 1 + (k % 4) }));
     return { ok: true, version: 6, invitados, confirmaciones, vistas };
   }
   async function cargar() {
-    if (cfg.demo) { datos = demo(); cfg.nombres = cfg.nombres || 'Valeria & Santiago'; ultima = new Date(); pintar(); return; }
+    if (cfg.demo) { datos = Object.assign(demo(), datos && datos.demoRev ? { revelacion: datos.revelacion, demoRev: true } : {}); cfg.nombres = cfg.nombres || (q.get('evento') === 'revelacion' ? 'Revelación de sexo de Carla & Alejandro' : 'Valeria & Santiago'); ultima = new Date(); pintar(); return; }
     if (!cfg.url || !cfg.boda || !cfg.clave) return pintarEntrada();
     try {
       const u = cfg.url + (cfg.url.includes('?') ? '&' : '?') + 'boda=' + encodeURIComponent(cfg.boda) + '&clave=' + encodeURIComponent(cfg.clave) + '&t=' + Date.now();
@@ -177,6 +193,7 @@
       abrieron: filas.filter(f => !f.fuera && f.vista).length, sinAbrir: filas.filter(f => !f.fuera && !f.vista).length,
       lugaresPend: n('pend').reduce((a, f) => a + (+f.lugares || 0), 0),
       lugares: filas.filter(f => !f.fuera).reduce((a, f) => a + (+f.lugares || 0), 0),
+      votos: (() => { const m = new Map(); conf.filter(c => c.Tipo === 'voto' && /^nin[oa]$/.test(c.Mensaje)).forEach(c => m.set(norm(c.Invitado), c)); return [...m.values()]; })(),
       deseos: conf.filter(c => c.Tipo === 'deseo').reverse(),
       canciones: conf.filter(c => c.Tipo === 'cancion').reverse()
     };
@@ -227,6 +244,10 @@
     const verFilas = r.filas.filter(f => (filtro === 'todos' || (filtro === 'sinabrir' ? !f.vista : f.estado === filtro)) && (!busqueda || norm(f.nombre).includes(norm(busqueda))));
     const verVista = (f) => !r.conVistas || f.fuera ? '' : f.vista && f.vista.Veces ? `<small class="vis">👀 La abrió${+f.vista.Veces > 1 ? ' ' + esc(f.vista.Veces) + ' veces' : ''} · ${fecha(f.vista['Última vez'])}</small>` : f.vista ? '<small class="vis">👀 La abrió</small>' : '<small class="vis no">✉️ No la ha abierto</small>';
     const etiqueta = { ok: 'Confirmado', no: 'No asistirá', pend: 'Pendiente' };
+    // Revelación de sexo: votación Team Niño / Team Niña
+    const votoDe = new Map(r.votos.map(v => [norm(v.Invitado), v.Mensaje]));
+    const esRev = r.votos.length > 0 || !!datos.revelacion || /^Revelación/.test(cfg.nombres || '');
+    if (tab === 'revelacion' && !esRev) tab = 'invitados';
     const canciones = new Map(); r.canciones.forEach(c => { const k = norm(c.Mensaje); const x = canciones.get(k) || { t: c.Mensaje, n: 0, de: [] }; x.n++; x.de.push(c.Invitado); canciones.set(k, x); });
 
     app.innerHTML = `
@@ -246,6 +267,7 @@
         <div class="pista"><i class="ok" style="width:${pct(r.confirmadas)}%"></i><i class="no" style="width:${pct(r.no)}%"></i></div></div>
       <div class="tabs">
         <button class="tab ${tab === 'invitados' ? 'on' : ''}" data-tab="invitados">Invitados<em>${r.filas.length}</em></button>
+        ${esRev ? `<button class="tab ${tab === 'revelacion' ? 'on' : ''}" data-tab="revelacion">Niño o niña<em>${r.votos.length}</em></button>` : ''}
         <button class="tab ${tab === 'deseos' ? 'on' : ''}" data-tab="deseos">Buenos deseos<em>${r.deseos.length}</em></button>
         <button class="tab ${tab === 'canciones' ? 'on' : ''}" data-tab="canciones">Canciones<em>${r.canciones.length}</em></button>
       </div>
@@ -257,7 +279,7 @@
         <div class="lista">
           <div class="fila enc"><span>Invitado</span><span>Lugares</span><span>Mesa</span><span>Estado</span><span>Mensaje</span><span></span></div>
           ${verFilas.length ? verFilas.map(f => `<div class="fila">
-            <span class="c-nom nom">${esc(f.nombre)}${f.fuera ? '<small>No está en tu lista</small>' : f.resp ? `<small>${fecha(f.resp.Fecha)}</small>` : ''}</span>
+            <span class="c-nom nom">${esc(f.nombre)}${votoDe.has(norm(f.nombre)) ? (votoDe.get(norm(f.nombre)) === 'nino' ? ' <span class="voto nino">Team Niño</span>' : ' <span class="voto nina">Team Niña</span>') : ''}${f.fuera ? '<small>No está en tu lista</small>' : f.resp ? `<small>${fecha(f.resp.Fecha)}</small>` : ''}</span>
             <span class="c-lug">${f.estado === 'ok' ? `<b>${esc(f.resp.Personas || 1)}</b> de ${esc(f.lugares || '—')}` : esc(f.lugares || '—')}</span>
             <span class="c-mesa">${esc(f.mesa || '—')}</span>
             <span class="c-est"><span class="est ${f.estado}">${etiqueta[f.estado]}${f.estado === 'ok' ? ' · ' + esc(f.resp.Personas || 1) : ''}</span>${verVista(f)}</span>
@@ -265,6 +287,7 @@
             <span class="c-acc">${f.estado === 'pend' ? `<a class="b chico" target="_blank" rel="noopener" href="${esc(recordatorio(f))}">💬 Recordar</a>` : ''}</span>
           </div>`).join('') : '<p class="vacio">No hay invitados en esta vista.</p>'}
         </div>` : ''}
+      ${tab === 'revelacion' ? pintarRevelacion(r) : ''}
       ${tab === 'deseos' ? (r.deseos.length ? `<div class="mensajes">${r.deseos.map(m => `<div class="mensaje"><p>“${esc(m.Mensaje)}”</p><small>— ${esc(m.Invitado || 'Anónimo')} · ${fecha(m.Fecha)}</small></div>`).join('')}</div>` : '<p class="vacio">Todavía no hay mensajes.</p>') : ''}
       ${tab === 'canciones' ? (canciones.size ? `<div class="lista">${[...canciones.values()].sort((a, b) => b.n - a.n).map(c => `<div class="fila simple"><span class="nom">🎵 ${esc(c.t)}<small>Sugerida por ${esc(c.de.join(', '))}</small></span><span class="est ok">${c.n} ${c.n === 1 ? 'voto' : 'votos'}</span></div>`).join('')}</div>` : '<p class="vacio">Todavía no hay canciones.</p>') : ''}`;
 
@@ -274,7 +297,40 @@
     if (bus) bus.oninput = (e) => { busqueda = e.target.value; const pos = e.target.selectionStart; pintar(); const n = document.getElementById('buscar'); n.focus(); n.setSelectionRange(pos, pos); };
     document.getElementById('b-act').onclick = () => { cargar().then(() => avisar('Actualizado ✓')); };
     document.getElementById('b-csv').onclick = () => csv(r);
+    app.querySelectorAll('[data-revelar]').forEach(b => b.onclick = () => revelar(b.dataset.revelar));
     const bs = document.getElementById('b-salir'); if (bs) bs.onclick = () => { if (confirm('¿Cerrar el panel en este celular? Necesitarás tu código y clave para volver a entrar.')) salir(); };
+  }
+  /** Pestaña de la revelación: marcador, botón para revelar y quién le atinó. */
+  function pintarRevelacion(r) {
+    const nino = r.votos.filter(v => v.Mensaje === 'nino'), nina = r.votos.filter(v => v.Mensaje === 'nina'), tot = r.votos.length;
+    const pc = (x) => tot ? Math.round(x / tot * 100) : 0, res = datos.revelacion || '';
+    const nombres = (l) => l.length ? l.map(v => esc(v.Invitado)).join(', ') : '—';
+    const viejo = !cfg.demo && (datos.version || 0) < 14;
+    return `<div class="rev">
+      <div class="rev-equipos">
+        <div class="rev-eq nino"><small>Team Niño</small><b>${nino.length}</b><span>${pc(nino.length)}%</span></div>
+        <div class="rev-eq nina"><small>Team Niña</small><b>${nina.length}</b><span>${pc(nina.length)}%</span></div>
+      </div>
+      <div class="pista rev-pista"><i style="width:${pc(nino.length)}%;background:#7fb0de"></i><i style="width:${pc(nina.length)}%;background:#ee9db8"></i></div>
+      ${viejo ? '<p class="demo">Para la votación y la revelación en vivo, quien hizo tu invitación debe actualizar el código de Google a la versión 14.</p>' : ''}
+      ${res ? `<div class="rev-hecha ${res}"><p>Revelaste: <b>¡Es ${res === 'nino' ? 'niño' : 'niña'}!</b></p><span>Todas las invitaciones ya muestran el resultado.</span></div>
+        <div class="lista"><div class="fila simple"><span class="nom">🎉 Le atinaron (${(res === 'nino' ? nino : nina).length})<small>${nombres(res === 'nino' ? nino : nina)}</small></span></div>
+        <div class="fila simple"><span class="nom">No le atinaron (${(res === 'nino' ? nina : nino).length})<small>${nombres(res === 'nino' ? nina : nino)}</small></span></div></div>
+        <p style="margin-top:14px"><button class="b chico" data-revelar="">Deshacer la revelación</button></p>`
+      : `<div class="rev-boton"><p><b>¿Listos para revelar?</b> Cuando toquen un botón, la invitación de todos cambia a “¡Es niño!” o “¡Es niña!”. Háganlo en el momento de la revelación.</p>
+        <div class="act"><button class="b rev-b nino" data-revelar="nino">Revelar: ¡Es niño!</button><button class="b rev-b nina" data-revelar="nina">Revelar: ¡Es niña!</button></div></div>
+        <div class="lista"><div class="fila simple"><span class="nom">Team Niño (${nino.length})<small>${nombres(nino)}</small></span></div><div class="fila simple"><span class="nom">Team Niña (${nina.length})<small>${nombres(nina)}</small></span></div></div>`}
+    </div>`;
+  }
+  async function revelar(res) {
+    const txt = res ? `¿Revelar que es ${res === 'nino' ? 'NIÑO' : 'NIÑA'}? Todos tus invitados lo verán en su invitación.` : '¿Deshacer la revelación? Las invitaciones vuelven a mostrar la votación.';
+    if (!confirm(txt)) return;
+    if (cfg.demo) { datos.revelacion = res; datos.demoRev = true; pintar(); return; }
+    try {
+      await fetch(cfg.url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ accion: 'revelar', boda: cfg.boda, clave: cfg.clave, resultado: res }) });
+      avisar(res ? '¡Revelado! 🎉' : 'Revelación deshecha');
+      setTimeout(cargar, 1500);
+    } catch (e) { avisar('Sin conexión. Inténtalo de nuevo.'); }
   }
   function csv(r) {
     const qq = (s) => `"${String(s == null ? '' : s).replace(/"/g, '""')}"`;

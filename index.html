@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tu Fecha · Invitaciones digitales para boda y baby shower</title>
-<meta name="description" content="Invitaciones digitales para boda y baby shower: sobre animado, nombre de cada familia, confirmaciones automáticas, plano de mesas y versión en PDF.">
-<meta property="og:title" content="Tu Fecha · Invitaciones digitales para boda y baby shower">
+<title>Tu Fecha · Invitaciones digitales para boda, baby shower y revelación de sexo</title>
+<meta name="description" content="Invitaciones digitales para boda, baby shower y revelación de sexo: sobre animado, nombre de cada familia, confirmaciones automáticas, plano de mesas y versión en PDF.">
+<meta property="og:title" content="Tu Fecha · Invitaciones digitales para boda, baby shower y revelación de sexo">
 <meta property="og:site_name" content="Tu Fecha">
 <meta property="og:description" content="Sobre animado, nombre de cada familia, confirmaciones automáticas, plano de mesas, pase QR y PDF para imprimir. Pide tu demo gratis.">
 <meta property="og:type" content="website">
@@ -109,19 +109,24 @@
   @keyframes corre{to{transform:translateX(-50%)}}
 
   /* ¿Qué celebran? */
-  .celebran{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:46px;text-align:left}
+  .celebran{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px;text-align:left}
   .evento{position:relative;border-radius:26px;padding:38px 34px 34px;overflow:hidden;min-height:330px;display:flex;flex-direction:column;text-decoration:none;transition:transform .35s,box-shadow .35s}
   .evento:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 26px 50px rgba(60,30,20,.18)}
   .evento.boda{background:var(--vino);color:#f8e9e4}
   .evento.baby{background:var(--salvia2);color:var(--tinta)}
+  .evento.rev{background:linear-gradient(135deg,#dcebf8 0%,#f6eef3 50%,#f9dde6 100%);color:var(--tinta)}
+  .evento.rev .tipo,.evento.rev .fecha,.evento.rev .ir{color:#6a5a86}
+  .evento.rev h3 .ni{color:#5f8fbf}.evento.rev h3 .na{color:#c66d8c}
   .evento .tipo{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;opacity:.8}
-  .evento h3{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,56px);line-height:1;margin:12px 0 10px}
+  .evento h3{font-family:var(--serif);font-weight:500;font-size:clamp(38px,4.2vw,52px);line-height:1;margin:12px 0 10px}
   .evento p{max-width:330px;opacity:.88;font-size:15.5px}
   .evento .ir{margin-top:auto;padding-top:26px;font-weight:600;display:flex;align-items:center;gap:8px}
   .evento .ir::after{content:"→";transition:transform .25s}
   .evento:hover .ir::after{transform:translateX(5px)}
-  .evento .dibujo{position:absolute;right:-10px;bottom:-14px;width:230px;height:230px;opacity:.9;pointer-events:none}
-  .evento .fecha{position:absolute;top:30px;right:30px;font-family:var(--mano);font-size:26px;transform:rotate(6deg);opacity:.9}
+  .evento .dibujo{position:absolute;right:-16px;bottom:-20px;width:190px;height:190px;opacity:.9;pointer-events:none;z-index:0}
+  .evento>*:not(.dibujo){position:relative;z-index:1}.evento .fecha{position:absolute}
+  .celebran .evento{padding-top:56px}
+  .evento .fecha{position:absolute;top:18px;right:26px;font-family:var(--mano);font-size:26px;transform:rotate(6deg);opacity:.9}
 
   /* Sellos (lo que incluye) */
   .sellos{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:50px}
@@ -268,7 +273,7 @@
   .rv{opacity:0;translate:0 26px;transition:opacity .9s ease,translate .9s ease}
   .rv.vis{opacity:1;translate:0 0}
 
-  @media (max-width:1100px){.anota.n1{left:-70px}.anota.n2{right:-50px}}
+  @media (max-width:1100px){.anota.n1{left:-70px}.anota.n2{right:-50px}.celebran{grid-template-columns:1fr 1fr}.evento.rev{grid-column:1/-1}}
   @media (max-width:900px){
     .hero .cont,.vitrina .cont{grid-template-columns:1fr}
     .escena{margin-top:10px}
@@ -348,9 +353,9 @@
 <div class="cinta" aria-hidden="true"><div class="pista" id="pista"></div></div>
 
 <section id="celebran"><div class="cont centro">
-  <p class="eyebrow rv"><span class="n">Nº 01</span>Solo dos, y muy bien hechas</p>
+  <p class="eyebrow rv"><span class="n">Nº 01</span>Tres momentos, muy bien hechos</p>
   <h2 class="rv">¿Qué <em>celebran</em>?</h2>
-  <p class="sub rv">Nos especializamos en dos momentos. Por eso cada detalle, desde el sobre hasta la confirmación, está pensado para ellos.</p>
+  <p class="sub rv">Nos especializamos en tres momentos. Por eso cada detalle, desde el sobre hasta la confirmación, está pensado para ellos.</p>
   <div class="celebran">
     <a class="evento boda rv" href="#disenos" data-ir="boda">
       <span class="fecha">sí, acepto</span>
@@ -367,6 +372,14 @@
       <p>Tierna sin ser infantil. Con el nombre del bebé (o de la mamá), la lista de regalos y un lugar para que cada invitado deje sus buenos deseos.</p>
       <span class="ir" style="color:var(--salvia)">Ver diseños de baby shower</span>
       <svg class="dibujo" viewBox="0 0 200 200" fill="none" stroke="var(--salvia)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="opacity:.55"><path d="M70 150c-14 0-22-12-20-30 2-20 16-34 26-30 9 4 8 22 6 34-2 16-4 26-12 26z"/><circle cx="58" cy="78" r="5"/><circle cx="70" cy="72" r="4.5"/><circle cx="81" cy="72" r="4"/><circle cx="90" cy="77" r="3.5"/><path d="M128 170c-12 0-18-10-16-25 2-17 13-28 22-25 8 3 7 19 5 29-2 14-4 21-11 21z"/><circle cx="118" cy="110" r="4.5"/><circle cx="128" cy="105" r="4"/><circle cx="137" cy="106" r="3.5"/><circle cx="144" cy="111" r="3"/></svg>
+    </a>
+    <a class="evento rev rv" href="#disenos" data-ir="revelacion">
+      <span class="fecha">¿tú qué crees?</span>
+      <span class="tipo">Revelación de sexo</span>
+      <h3><span class="ni">¿Niño</span> o <span class="na">niña?</span></h3>
+      <p>Cada invitado vota Team Niño o Team Niña desde su invitación. En el momento de la revelación, la de todos cambia a “¡Es niña!” o “¡Es niño!”.</p>
+      <span class="ir">Ver diseños de revelación</span>
+      <svg class="dibujo" viewBox="0 0 200 200" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="opacity:.6"><path d="M70 40c-20 0-32 15-32 32 0 19 18 33 28 40h8c10-7 28-21 28-40 0-17-12-32-32-32z" stroke="#7fb0de"/><path d="M70 112c-4 14 6 26-2 44" stroke="#7fb0de"/><path d="M134 70c-18 0-28 13-28 28 0 17 16 29 24 35h8c8-6 24-18 24-35 0-15-10-28-28-28z" stroke="#ee9db8"/><path d="M134 133c-3 12 5 22-2 38" stroke="#ee9db8"/></svg>
     </a>
   </div>
 </div></section>
@@ -391,6 +404,7 @@
       <li><b>Video de 15 segundos</b> para sus estados</li>
       <li><b>PDF para imprimir</b>, para los abuelos y tíos</li>
       <li><b>Libro de recuerdos</b> con los buenos deseos, en PDF</li>
+      <li><b>Team Niño o Team Niña</b>: votación en vivo para la revelación</li>
     </ul>
   </div>
 </div></section>
@@ -500,6 +514,7 @@
 <script src="plantillas/editorial.js"></script>
 <script src="plantillas/hilo.js"></script>
 <script src="plantillas/love.js"></script>
+<script src="plantillas/revelacion.js"></script>
 <script>
 (function () {
   const N = window.NEGOCIO || {};
@@ -510,7 +525,7 @@
 
   // Textos del negocio
   document.querySelectorAll('[data-n]').forEach(e => { const v = N[e.dataset.n]; if (v) e.textContent = v; });
-  if (N.marca) document.title = `${N.marca} · Invitaciones digitales para boda y baby shower`;
+  if (N.marca) document.title = `${N.marca} · Invitaciones digitales para boda, baby shower y revelación de sexo`;
   // Datos estructurados para Google: negocio, paquetes y preguntas frecuentes
   const sitio = (N.sitio || location.href.replace(/[#?].*$/, '').replace(/[^/]*$/, ''));
   const ld = [{
@@ -532,7 +547,7 @@
   // Catálogo de diseños (filtrado por tipo de evento; cada diseño muestra el ejemplo de ese evento)
   const cat = document.getElementById('catalogo');
   const EVS = Invitacion.EVENTOS;
-  const PARA = { boda: 'para mi boda', babyshower: 'para un baby shower' };
+  const PARA = { boda: 'para mi boda', babyshower: 'para un baby shower', revelacion: 'para una revelación de sexo' };
   Object.values(Invitacion.plantillas).forEach(p => {
     const t = document.createElement('article'); t.className = 'tarjeta rv'; t.dataset.pl = p.id;
     t.innerHTML = `

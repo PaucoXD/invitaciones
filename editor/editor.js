@@ -693,7 +693,7 @@
   // Formulario
   // ---------------------------------------------------------------------------
   const FORM = [
-    { sec: 'Pareja y fecha', secxv: () => ({ xv: 'Quinceañera y fecha', bautizo: 'Bebé y fecha', babyshower: 'Bebé y fecha' })[datos.evento] || 'Festejado y fecha', abierto: true, campos: [
+    { sec: 'Pareja y fecha', secxv: () => ({ xv: 'Quinceañera y fecha', bautizo: 'Bebé y fecha', babyshower: 'Bebé y fecha', revelacion: 'Papás y fecha' })[datos.evento] || 'Festejado y fecha', abierto: true, campos: [
       { solo: 'boda', fila: [{ k: 'novia', l: 'Nombre de la novia' }, { k: 'novio', l: 'Nombre del novio' }] },
       { solo: 'uno', k: 'festejada', l: () => EV().etqNombre, ph: () => (window.ejemploDe(datos.evento) || {}).festejada || '' },
       { k: 'iniciales', l: 'Iniciales del sello', ph: 'V & S', phxv: () => EV().sello || 'M', ayuda: 'Si lo dejas vacío se usan las iniciales de los nombres.', ayudaxv: () => EV().sello ? `Si lo dejas vacío el sello dice “${EV().sello}”. Puedes poner su inicial, por ejemplo “S”.` : 'Si lo dejas vacío el sello lleva la inicial del nombre.' },
@@ -723,6 +723,12 @@
     { sec: 'Código de vestimenta', campos: [
       { k: 'vestimenta.tipo', l: 'Tipo', ph: 'Formal, Etiqueta, Cóctel, Playa…' }, { k: 'vestimenta.texto', t: 'area', l: 'Sugerencia' },
       { k: 'vestimenta.colores', t: 'colores', l: 'Colores sugeridos' }, { k: 'vestimenta.nota', l: 'Nota', ph: 'El color blanco está reservado para la novia.', phxv: () => datos.evento === 'xv' ? 'El color rosa está reservado para la quinceañera.' : '' }] },
+    { sec: 'Team Niño / Team Niña', solo: 'revelacion', campos: [
+      { k: 'revelacion.votacion', t: 'check', repintar: true, texto: 'Mostrar la votación Team Niño / Team Niña', ayuda: 'Cada invitado vota desde su invitación. Con “Confirmaciones automáticas” los votos se cuentan en vivo y los papás revelan el resultado desde su panel (pestaña “Niño o niña”): en ese momento la invitación de todos cambia a “¡Es niño!” o “¡Es niña!”.' },
+      { k: 'revelacion.nino', l: 'Indicación para Team Niño', ph: 'Viste de azul y trae toallitas húmedas' },
+      { k: 'revelacion.nina', l: 'Indicación para Team Niña', ph: 'Viste de rosa y trae pañales' },
+      { k: 'revelacion.texto', t: 'area', l: 'Texto de la votación (opcional)', ph: 'Vota por lo que crees que será nuestro bebé. ¡El día de la fiesta lo descubrimos juntos!' },
+      { k: 'revelacion.resultado', t: 'select', l: 'Resultado (solo si no usan el panel)', ops: [['', 'Todavía no se revela'], ['nino', '¡Es niño!'], ['nina', '¡Es niña!']], ayuda: 'Normalmente se deja así y los papás lo revelan desde su panel en el momento de la fiesta.' }] },
     { sec: 'Historia y fotos', campos: [
       { k: 'historia.titulo', l: 'Título' }, { k: 'historia.texto', t: 'area', l: 'Texto' },
       { k: 'historia.estilo', t: 'select', l: 'Cómo se ven las fotos', ops: [['cuadricula', 'Cuadrícula'], ['carrusel', 'Carrusel (se deslizan)'], ['collage', 'Collage (mosaico)'], ['polaroid', 'Polaroid'], ['pelicula', 'Película (tira de cine que corre sola)']] },
@@ -812,6 +818,7 @@
     const cp = cajaPedido(); if (cp) form.append(cp);
     form.append(...pintarPlantillas());
     FORM.forEach(s => {
+      if (s.solo && s.solo !== (datos.evento || 'boda')) return;
       const det = el('details', { 'data-sec': s.sec }, el('summary', {}, txt((xv() && s.secxv) || s.sec)),
         el('div', { class: 'cuerpo' }, s.campos.map(c => campo(c)).filter(Boolean)));
       if (abiertos.size ? abiertos.has(s.sec) : s.abierto) det.open = true;
@@ -1069,7 +1076,7 @@
     datos.invitados = pref.lista.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const [n, p] = l.split('|').map(x => (x || '').trim()); return { nombre: n, pases: parseInt(p, 10) || 2, mesa: '' }; });
     delete pref.lista; cambio();
   }
-  const QUE = { boda: 'nuestra invitación de boda', xv: 'la invitación a mis XV años', babyshower: 'la invitación a nuestro baby shower' };
+  const QUE = { boda: 'nuestra invitación de boda', xv: 'la invitación a mis XV años', babyshower: 'la invitación a nuestro baby shower', revelacion: 'la invitación a nuestra revelación: ¿niño o niña?' };
   const msgDe = (e) => `¡Hola {nombre}! ${e === 'boda' ? '💌' : (Invitacion.EVENTOS[e] || {}).emoji || '💌'} Con mucho cariño te compartimos ${QUE[e] || QUE.boda}. Ábrela aquí: {enlace}`;
   const MSGS = Object.keys(QUE).map(msgDe);
   $('#inv-msg').value = pref.msg || msgDe(datos.evento || 'boda');

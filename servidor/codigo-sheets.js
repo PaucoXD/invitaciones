@@ -14,13 +14,14 @@
  *   Vistas         → quién abrió su invitación personalizada, cuántas veces y cuándo
  *   Sentados       → acomodo en mesas el día del evento (entrada.html?modo=mesas)
  *   Planos         → el plano del salón de cada evento (se manda al sincronizar la lista)
+ *   Revelaciones   → revelación de sexo: el resultado (niño o niña) que los papás revelan desde su panel
  * La clave de "Mis bodas" (tu panel de administrador) se guarda en las propiedades del script, no en la hoja.
  */
 window.CODIGO_SHEETS = String.raw`// ===== Confirmaciones de invitaciones — pegar en Extensiones → Apps Script =====
 // Después: Implementar → Nueva implementación → App web → Ejecutar como: Yo → Acceso: Cualquier persona.
 // ¿Actualizando? Implementar → Administrar implementaciones → ✏️ → Versión: "Nueva versión" → Implementar (la URL no cambia).
 
-var VERSION = 13;
+var VERSION = 14;
 
 var ENC_CONF = ['Fecha', 'Boda', 'Tipo', 'Invitado', 'Asiste', 'Personas', 'Mensaje', 'Lugares', 'Mesa'];
 var ENC_INV = ['Boda', 'Invitado', 'Lugares', 'Mesa', 'Teléfono'];
@@ -30,6 +31,7 @@ var ENC_PED = ['Recibido', 'Pedido', 'Cliente', 'WhatsApp', 'Evento', 'Nombres',
 var ENC_VIS = ['Boda', 'Invitado', 'Primera vez', 'Última vez', 'Veces'];
 var ENC_SEN = ['Fecha', 'Boda', 'Invitado', 'Mesa', 'Sentados', 'Registró'];
 var ENC_PLA = ['Boda', 'Plano', 'Actualizado'];
+var ENC_REV = ['Boda', 'Resultado', 'Revelada'];
 var CARPETA_PEDIDOS = 'Pedidos de invitaciones';
 
 function hoja_(nombre, encabezados) {
@@ -78,7 +80,7 @@ function resumen_() {
   if (hc) hc.getDataRange().getValues().slice(1).forEach(function (r) {
     var x = b(String(r[1])), f = r[0] instanceof Date ? r[0].toISOString() : String(r[0]);
     if (f > x.ultima) x.ultima = f;
-    if (r[2] === 'deseo') x.deseos++; else if (r[2] === 'cancion') x.canciones++; else x._rsvp[norm_(r[3])] = { asiste: r[4], personas: Number(r[5]) || 0 };
+    if (r[2] === 'deseo') x.deseos++; else if (r[2] === 'cancion') x.canciones++; else if (r[2] === 'voto') return; else x._rsvp[norm_(r[3])] = { asiste: r[4], personas: Number(r[5]) || 0 };
   });
   var he = ss.getSheetByName('Entradas');
   if (he) he.getDataRange().getValues().slice(1).forEach(function (r) { var x = b(String(r[1])); x._ent = x._ent || {}; x._ent[norm_(r[2])] = Number(r[3]) || 0; });
@@ -209,6 +211,26 @@ function plano_(boda) {
   for (var i = 1; i < v.length; i++) if (String(v[i][0]) === boda) { try { return JSON.parse(v[i][1]); } catch (e) { return null; } }
   return null;
 }
+/** Revelación de sexo: 'nino', 'nina' o '' (todavía no se revela). */
+function resultado_(boda) {
+  var h = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Revelaciones');
+  if (!h) return '';
+  var v = h.getDataRange().getValues();
+  for (var i = 1; i < v.length; i++) if (String(v[i][0]) === boda) return String(v[i][1] || '');
+  return '';
+}
+/** Marcador público de la votación Team Niño / Team Niña (vale el último voto de cada invitado). */
+function marcador_(boda) {
+  var h = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Confirmaciones'), votos = {};
+  if (h) h.getDataRange().getValues().slice(1).forEach(function (r) {
+    if (String(r[1]) === boda && r[2] === 'voto' && (r[6] === 'nino' || r[6] === 'nina')) votos[norm_(r[3])] = r[6];
+  });
+  var res = resultado_(boda), out = { ok: true, nino: 0, nina: 0, resultado: res };
+  Object.keys(votos).forEach(function (k) { out[votos[k]]++; });
+  if (res) out.atinaron = out[res];
+  return out;
+}
+
 function filas_(nombre, boda, colBoda) {
   var h = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(nombre);
   if (!h) return [];
@@ -250,6 +272,16 @@ function doPost(e) {
       return json_({ ok: true });
     }
 
+    if (d.accion === 'revelar') {
+      // Revelación de sexo: los papás eligen el resultado desde su panel ('' = deshacer)
+      if (!claveCorrecta_(boda, d.clave, false)) return json_({ ok: false, error: 'Clave incorrecta' });
+      var res = d.resultado === 'nino' || d.resultado === 'nina' ? d.resultado : '';
+      var hr = hoja_('Revelaciones', ENC_REV), vr = hr.getDataRange().getValues(), fr = 0;
+      for (var q = 1; q < vr.length; q++) if (String(vr[q][0]) === boda) { fr = q + 1; break; }
+      if (fr) hr.getRange(fr, 2, 1, 2).setValues([[res, new Date()]]); else hr.appendRow([boda, res, new Date()]);
+      return json_({ ok: true, resultado: res });
+    }
+
     if (d.accion === 'entrada') {
       // Registro en la puerta: la última fila de cada invitado es la que vale (0 = se deshizo)
       if (!claveCorrecta_(boda, d.clave, false)) return json_({ ok: false, error: 'Clave incorrecta' });
@@ -276,7 +308,8 @@ function doPost(e) {
       return json_({ ok: true, invitados: filas.length });
     }
 
-    var tipo = ['rsvp', 'deseo', 'cancion'].indexOf(d.tipo) >= 0 ? d.tipo : 'rsvp';
+    var tipo = ['rsvp', 'deseo', 'cancion', 'voto'].indexOf(d.tipo) >= 0 ? d.tipo : 'rsvp';
+    if (tipo === 'voto' && d.mensaje !== 'nino' && d.mensaje !== 'nina') return json_({ ok: false, error: 'Voto no válido' });
     hoja_('Confirmaciones', ENC_CONF).appendRow([
       new Date(), boda, tipo, texto_(d.nombre, 120),
       tipo === 'rsvp' ? (d.asiste === false ? 'No' : 'Sí') : '',
@@ -297,6 +330,7 @@ function doGet(e) {
 }
 function doGet_(e) {
   var p = e.parameter || {};
+  if (p.accion === 'marcador') return json_(marcador_(texto_(p.boda, 80))); // público: solo números, sin nombres
   if (p.accion === 'ping') return json_({ ok: true, mensaje: 'Conexión correcta', version: VERSION });
   if (p.accion === 'admin') {
     if (!adminCorrecto_(p.clave)) return json_({ ok: false, error: 'Clave de administrador incorrecta' });
@@ -318,6 +352,6 @@ function doGet_(e) {
   var boda = texto_(p.boda, 80);
   if (!boda || !claveCorrecta_(boda, p.clave, false)) return json_({ ok: false, error: 'ID de boda o clave incorrectos' });
   return json_({ ok: true, version: VERSION, confirmaciones: filas_('Confirmaciones', boda, 1), invitados: filas_('Invitados', boda, 0), entradas: filas_('Entradas', boda, 1), vistas: filas_('Vistas', boda, 0),
-    sentados: filas_('Sentados', boda, 1), plano: plano_(boda) });
+    sentados: filas_('Sentados', boda, 1), plano: plano_(boda), revelacion: resultado_(boda) });
 }
 `;

@@ -34,7 +34,7 @@
 
   window.Invitacion.registrar({
     id: 'globos',
-    eventos: ['babyshower'],
+    eventos: ['babyshower', 'revelacion'],
     nombre: 'Globos',
     descripcion: 'Alegre y pastel: globo aerostático con osito, letras redondas y secciones de colores.',
     colores: ['#fff6e9', '#ffcfb8', '#bfe6d6', '#d9c8f2'],
