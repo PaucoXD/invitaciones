@@ -63,6 +63,11 @@
       padres: 'Los papás', recibe: 'los papás', contactos: ['Mamá', 'Papá'], honor: 'Mesa de los papás', fiesta: 'el baby shower', etqNombre: 'Nombre del bebé (o de la mamá)',
       familia: ['Con mucha ilusión', 'te invitamos a celebrar la próxima llegada de nuestro bebé'], historia: 'Esperándote', despedida: 'Gracias por celebrar con nosotros la llegada de nuestro bebé',
       itinerario: [['16:00', 'Bienvenida', 'copa'], ['17:00', 'Juegos', 'corazon'], ['18:00', 'Abrir regalos', 'regalo'], ['18:30', 'Pastel', 'pastel']], lugares: ['Lugar', ''] },
+    // Revelación de sexo: festejada = los papás ("Carla & Alejandro"). Lleva votación Team Niño / Team Niña y revelación en vivo (S.equipos).
+    revelacion: { nombre: 'Revelación de sexo', mio: 'nuestra revelación de sexo', emoji: '🎈', voz: 'nos', plantilla: 'ositos', sello: '?', intro: '¿Niño o niña?', del: 'la revelación del bebé de {n}', cal: 'Revelación: bebé de {n}', titulo: '¿Niño o niña? · Bebé de {n}', og: '¿Niño o niña? Descúbrelo con {n}',
+      padres: 'Los papás', recibe: 'los papás', contactos: ['Mamá', 'Papá'], honor: 'Mesa de los papás', fiesta: 'la revelación', etqNombre: 'Nombres de los papás (ej. Carla & Alejandro)',
+      familia: ['Con mucha ilusión', 'te invitamos a descubrir junto a nosotros si nuestro bebé es niño o niña'], historia: 'Esperándote', despedida: 'Gracias por descubrir con nosotros a nuestro bebé',
+      itinerario: [['16:00', 'Bienvenida', 'copa'], ['17:00', 'Juegos y votación', 'corazon'], ['18:00', '¡La gran revelación!', 'estrella'], ['18:30', 'Pastel', 'pastel']], lugares: ['Lugar', ''] },
   };
   const ev = (d) => EVENTOS[d && d.evento] || EVENTOS.boda;
   /** ¿Lleva un solo nombre (todo menos la boda)? */
@@ -182,6 +187,7 @@
       confirmaciones: { url: '', boda: '', clave: '', whatsapp: false },
       acceso: { activo: false, texto: '' },
       aparta: { texto: '' },
+      revelacion: { votacion: true, texto: '', nino: '', nina: '', resultado: '' },
       hashtag: '', nota: '', despedida: E.despedida,
       musica: 'melodia', adornos: {}, ocultar: {}, encuadres: {}
     };
@@ -239,7 +245,7 @@
     },
 
     nombres(d, tag = 'h1', amp = '&amp;') {
-      if (unNombre(d)) return `<${tag} class="nombres nombre-xv nombre-uno"><span class="n1">${esc(d.festejada)}</span></${tag}>`;
+      if (unNombre(d)) return `<${tag} class="nombres nombre-xv nombre-uno${d.evento === 'revelacion' ? ' nombre-papas' : ''}"><span class="n1">${esc(d.festejada)}</span></${tag}>`;
       return `<${tag} class="nombres"><span class="n1">${esc(d.novia)}</span><span class="amp">${amp}</span><span class="n2">${esc(d.novio)}</span></${tag}>`;
     },
 
@@ -372,8 +378,8 @@
 
     rsvp(d, o = {}) {
       const r = d.rsvp || {};
-      if (d.ocultar.rsvp) return '';
-      return seccion('rsvp', `${encabezado('R.S.V.P.', o.titulo || 'Confirma tu asistencia', r.texto)}
+      if (d.ocultar.rsvp) return S.equipos(d, { clase: o.clase });
+      return S.equipos(d, { clase: o.clase }) + seccion('rsvp', `${encabezado('R.S.V.P.', o.titulo || 'Confirma tu asistencia', r.texto)}
         <div class="pase rv"><strong data-invitado-nombre>Querido invitado</strong>Hemos reservado <b data-pases>${esc(r.pases || 2)}</b> <span data-pases-palabra>lugares</span> en tu honor<em class="pase-mesa" data-mesa-pase hidden></em></div>
         ${S.formRsvp(d)}`, o);
     },
@@ -383,6 +389,30 @@
       if (!hs.length || d.ocultar.hospedaje) return '';
       return seccion('hospedaje', `${encabezado(voz(d).nuestros, o.titulo || 'Hospedaje')}
         <div class="hoteles">${hs.map(h => `<div class="hotel rv"><h4>${esc(h.nombre)}</h4>${hay(h.nota) ? `<p class="hotel-nota">${br(h.nota)}</p>` : ''}${hay(h.direccion) ? `<p class="hotel-dir">${br(h.direccion)}</p>` : ''}<a class="btn" target="_blank" rel="noopener" href="${esc(enlaceMapa(h))}">${ICONOS.mapa}Ver ubicación</a></div>`).join('')}</div>`, o);
+    },
+
+    /** Revelación de sexo: votación Team Niño / Team Niña (y, el día del evento, el resultado). Va una sola vez:
+     *  las plantillas de revelación la ponen donde quieren; si no, sale sola antes de "Confirma tu asistencia". */
+    equipos(d, o = {}) {
+      const R = d.revelacion || {};
+      if (d.evento !== 'revelacion' || R.votacion === false || d.ocultar.equipos || d._equipos) return '';
+      d._equipos = true;
+      const ICO = {
+        nino: '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M30 20L7 8.5c-2-1-4 .4-4 2.6v17.8c0 2.2 2 3.6 4 2.6zM34 20l23-11.5c2-1 4 .4 4 2.6v17.8c0 2.2-2 3.6-4 2.6z" fill="currentColor"/><rect x="26" y="13.5" width="12" height="13" rx="3.5" fill="currentColor"/><path d="M12 15l8 5-8 5M52 15l-8 5 8 5" stroke="rgba(255,255,255,.35)" stroke-width="1.6" fill="none"/></svg>',
+        nina: '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 18C25 6 9 1 6.5 8.5S9 23 32 18zM32 18C39 6 55 1 57.5 8.5S55 23 32 18z" fill="currentColor"/><path d="M29.5 20l-8 17 6.5-3 3.5 5 1-18M34.5 20l8 17-6.5-3-3.5 5-1-18" fill="currentColor" opacity=".75"/><circle cx="32" cy="18" r="5.5" fill="currentColor"/><path d="M14 9c4 1 9 4 13 8M50 9c-4 1-9 4-13 8" stroke="rgba(255,255,255,.4)" stroke-width="1.4" fill="none"/></svg>'
+      };
+      const eq = (k, t, txt) => `<button type="button" class="equipo eq-${k}" data-voto="${k}" aria-pressed="false">
+          <span class="eq-ico">${ICO[k]}</span><span class="eq-team">Team</span><span class="eq-nom">${t}</span>
+          ${hay(txt) ? `<span class="eq-txt">${br(txt)}</span>` : ''}
+          <span class="eq-barra"><i data-barra="${k}"></i></span><span class="eq-votos"><b data-cuenta="${k}">0</b> <span data-votos-palabra="${k}">votos</span></span>
+          <span class="eq-mio">✓ Tu voto</span></button>`;
+      return seccion('equipos', `${encabezado(o.eyebrow || '¿Niño o niña?', o.titulo || 'Elige tu equipo', R.texto || 'Vota por lo que crees que será nuestro bebé. ¡El día de la fiesta lo descubrimos juntos!')}
+        <div class="equipos-caja rv" data-equipos>
+          <input type="text" class="eq-nombre" data-voto-nombre placeholder="Escribe tu nombre para votar" autocomplete="name" hidden>
+          <div class="equipos">${eq('nino', 'Niño', R.nino)}${eq('nina', 'Niña', R.nina)}</div>
+          <p class="eq-pie" data-eq-pie>Toca un equipo para votar</p>
+          <div class="revelado" data-revelado hidden><p class="rev-es">¡Es <b data-rev-sexo></b>!</p><p class="rev-atinaron" data-atinaron></p></div>
+        </div>`, o);
     },
 
     /** Formulario corto que se envía por WhatsApp (buenos deseos, canciones). */
@@ -826,6 +856,43 @@ a.regalo:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.08)
   .pelicula{margin-left:-6px;margin-right:-6px}.pelicula .pel-pista .foto{width:124px}
   .figuras{gap:30px}
 }
+/* Revelación de sexo: Team Niño / Team Niña */
+body .nombres.nombre-papas{font-size:clamp(38px,10.5vw,62px);line-height:1.1}
+.equipos-caja{max-width:560px;margin:26px auto 0}
+.equipos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.equipo{--c:var(--nino,#7fb0dc);position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:22px 12px 18px;border-radius:22px;border:2px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 13%,var(--tarjeta,#fff));color:var(--tinta);font:inherit;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.eq-nina{--c:var(--nina,#ee9fb6)}
+.equipo:hover{transform:translateY(-3px)}
+.equipo.mio{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 12px 26px color-mix(in srgb,var(--c) 45%,transparent)}
+.eq-ico svg{display:block;width:60px;height:38px;color:var(--c)}.equipo.mio .eq-ico svg{color:#fff}
+.eq-team{font-family:var(--f-etiqueta);font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.75;margin-top:6px}
+.eq-nom{font-family:var(--f-titulo);font-size:42px;line-height:1.05}
+.eq-txt{font-size:13.5px;line-height:1.35;opacity:.85;margin-top:4px}
+.eq-barra{width:100%;height:8px;border-radius:6px;background:color-mix(in srgb,var(--c) 22%,transparent);overflow:hidden;margin-top:12px}
+.eq-barra i{display:block;height:100%;width:0;background:var(--c);border-radius:6px;transition:width .8s}
+.equipo.mio .eq-barra{background:rgba(255,255,255,.35)}.equipo.mio .eq-barra i{background:#fff}
+.eq-votos{font-size:13px;margin-top:4px}.eq-votos b{font-size:19px}
+.eq-mio{display:none;font-size:12px;font-weight:700;margin-top:2px}.equipo.mio .eq-mio{display:block}
+.eq-nombre{display:block;width:100%;max-width:340px;margin:0 auto 14px;padding:12px 16px;border:1px solid var(--linea);border-radius:30px;background:var(--tarjeta,#fff);font:inherit;font-size:17px;text-align:center;color:var(--tinta)}
+.eq-nombre[hidden]{display:none}
+.eq-pie{margin-top:14px;font-size:14px;color:var(--suave)}
+.equipos-caja.cerrada .equipo{cursor:default}.equipos-caja.cerrada .equipo:hover{transform:none}
+.revelado{margin-top:22px;padding:22px;border-radius:22px;background:var(--rev,#ee9fb6);color:#fff}
+.revelado[hidden]{display:none}
+.rev-es{font-family:var(--f-titulo);font-size:48px;line-height:1.1}
+.rev-atinaron{font-size:15px;margin-top:6px}
+body.rev-nino{--rev:var(--nino,#7fb0dc)}body.rev-nina{--rev:var(--nina,#ee9fb6)}
+.rev-capa{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--rev);color:#fff;padding:30px;cursor:pointer;overflow:hidden;animation:revIn .6s ease}
+.rev-capa>*{position:relative;z-index:1}
+.rev-capa small{font-family:var(--f-etiqueta);letter-spacing:.3em;text-transform:uppercase;font-size:13px}
+.rev-capa h2{font-family:var(--f-titulo);font-size:clamp(70px,22vw,130px);line-height:1;margin:12px 0;font-weight:inherit}
+.rev-capa p{font-size:17px;max-width:320px}
+.rev-capa .rev-cerrar{margin-top:28px;font-size:13px;opacity:.85;text-decoration:underline}
+.rev-capa .rev-globo{position:absolute;z-index:0;bottom:-110px;width:44px;height:56px;border-radius:50% 50% 46% 46%;animation:revSube linear infinite}
+.rev-capa .rev-globo::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:56px;background:rgba(255,255,255,.6)}
+@keyframes revSube{to{translate:0 -135vh}}
+@keyframes revIn{from{opacity:0}}
+@media (max-width:420px){.equipos{gap:10px}.eq-nom{font-size:34px}.equipo{padding:18px 8px 16px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .rv{opacity:1;transform:none}
@@ -1170,6 +1237,86 @@ a.regalo:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.08)
       limpiar.push(function () { W.removeEventListener('scroll', alScroll); });
     }
 
+    // Revelación de sexo: votación Team Niño / Team Niña y revelación en vivo (los papás la activan desde su panel)
+    var R = d.revelacion || {}, claveVoto = 'inv-voto:' + (C.boda || quien) + ':' + (invitado || '');
+    function miVoto() { try { return localStorage.getItem(claveVoto) || ''; } catch (e) { return ''; } }
+    var eqCaja = $('[data-equipos]');
+    if (eqCaja) {
+      var cuentas = { nino: 0, nina: 0 }, ej = !usarHoja && R.ejemplo ? R.ejemplo : null, revelado = '';
+      if (ej) { cuentas.nino = +ej.nino || 0; cuentas.nina = +ej.nina || 0; }
+      var fVoto = $('[data-voto-nombre]', eqCaja);
+      if (usarHoja && !invitado && fVoto) fVoto.hidden = false;
+      var equipo = function (k) { return k === 'nino' ? 'Niño' : 'Niña'; };
+      var pintarEq = function () {
+        var tot = cuentas.nino + cuentas.nina, mio = miVoto();
+        ['nino', 'nina'].forEach(function (k) {
+          var b = $('[data-voto="' + k + '"]', eqCaja);
+          $('[data-cuenta="' + k + '"]', eqCaja).textContent = cuentas[k];
+          $('[data-votos-palabra="' + k + '"]', eqCaja).textContent = cuentas[k] === 1 ? 'voto' : 'votos';
+          $('[data-barra="' + k + '"]', eqCaja).style.width = (tot ? Math.round(cuentas[k] / tot * 100) : 0) + '%';
+          b.classList.toggle('mio', mio === k); b.setAttribute('aria-pressed', mio === k ? 'true' : 'false');
+        });
+        var pie = $('[data-eq-pie]', eqCaja);
+        if (pie && !revelado) pie.textContent = mio ? 'Votaste por Team ' + equipo(mio) + '. Puedes cambiar tu voto antes de la revelación.' : 'Toca un equipo para votar';
+      };
+      $$('[data-voto]', eqCaja).forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (revelado) { avisar('¡Ya se reveló: es ' + equipo(revelado).toLowerCase() + '!'); return; }
+          var k = b.getAttribute('data-voto'), antes = miVoto();
+          if (k === antes) return;
+          var nom = invitado || (fVoto && fVoto.value.trim()) || (fNombre && fNombre.value.trim()) || '';
+          if (usarHoja && !nom) { avisar('Escribe tu nombre para votar'); if (fVoto) { fVoto.hidden = false; fVoto.focus(); } return; }
+          if (antes) cuentas[antes] = Math.max(0, cuentas[antes] - 1);
+          cuentas[k]++;
+          try { localStorage.setItem(claveVoto, k); } catch (e) {}
+          pintarEq();
+          if (usarHoja) aHoja({ tipo: 'voto', nombre: nom, mensaje: k });
+          avisar('¡Voto registrado: Team ' + equipo(k) + '!');
+        });
+      });
+      var revelar = function (res, atinaron) {
+        if ((res !== 'nino' && res !== 'nina') || revelado === res) return;
+        revelado = res;
+        document.body.classList.remove('rev-nino', 'rev-nina'); document.body.classList.add('rev-' + res);
+        var caja = $('[data-revelado]', eqCaja); caja.hidden = false;
+        $('[data-rev-sexo]', caja).textContent = equipo(res).toLowerCase();
+        var mio = miVoto(), txt = mio ? (mio === res ? '¡Le atinaste! ' : 'Esta vez no le atinaste. ') : '';
+        if (atinaron != null && atinaron !== '') txt += atinaron + (+atinaron === 1 ? ' invitado le atinó.' : ' invitados le atinaron.');
+        $('[data-atinaron]', caja).textContent = txt;
+        var pie = $('[data-eq-pie]', eqCaja); if (pie) pie.textContent = 'La votación ya cerró';
+        eqCaja.classList.add('cerrada');
+        // La pantalla completa sale una sola vez por celular
+        var claveRev = 'inv-revelado:' + (C.boda || quien), visto = '';
+        try { visto = localStorage.getItem(claveRev) || ''; localStorage.setItem(claveRev, res); } catch (e) {}
+        if (visto === res && !params.get('revelado')) return;
+        var capa = document.createElement('div'); capa.className = 'rev-capa'; capa.setAttribute('role', 'dialog');
+        var g = '', tonos = ['rgba(255,255,255,.9)', 'rgba(255,255,255,.55)', 'rgba(255,255,255,.75)'];
+        for (var gi = 0; gi < 14; gi++) g += '<span class="rev-globo" style="left:' + (Math.random() * 94).toFixed(1) + '%;background:' + tonos[gi % 3] + ';animation-duration:' + (7 + Math.random() * 6).toFixed(1) + 's;animation-delay:-' + (Math.random() * 9).toFixed(1) + 's;scale:' + (.6 + Math.random() * .7).toFixed(2) + '"></span>';
+        capa.innerHTML = g + '<small>Nuestro bebé es</small><h2>¡' + equipo(res) + '!</h2><p></p><span class="rev-cerrar">Toca para ver la invitación</span>';
+        capa.querySelector('p').textContent = txt;
+        capa.addEventListener('click', function () { capa.remove(); });
+        document.body.appendChild(capa);
+      };
+      pintarEq();
+      var forzado = params.get('revelado') || R.resultado;
+      if (forzado) revelar(forzado, ej ? ej[forzado] : null);
+      if (usarHoja && !d._prueba) {
+        var leerMarcador = function () {
+          if (document.hidden || revelado) return;
+          fetch(C.url + (C.url.indexOf('?') < 0 ? '?' : '&') + 'accion=marcador&boda=' + encodeURIComponent(C.boda) + '&t=' + Date.now())
+            .then(function (r) { return r.json(); }).then(function (j) {
+              if (!j || !j.ok) return;
+              cuentas.nino = +j.nino || 0; cuentas.nina = +j.nina || 0;
+              pintarEq();
+              if (j.resultado) revelar(j.resultado, j.atinaron);
+            }).catch(function () {});
+        };
+        leerMarcador();
+        var tMarcador = setInterval(leerMarcador, 30000);
+        limpiar.push(function () { clearInterval(tMarcador); });
+      }
+    }
+
     // Confirmación por WhatsApp
     var form = $('#form-rsvp');
     if (form) {
@@ -1183,6 +1330,7 @@ a.regalo:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.08)
         var txt = si ? '¡Hola! Soy ' + nom + ' y confirmo mi asistencia ' + aDel + ' ' + (EV.emoji || '💍') + '\nAsistentes: ' + sel.value
                      : 'Hola, soy ' + nom + '. Lamentablemente no podré asistir ' + aDel + ', ¡pero ' + (EV.les || 'les') + ' deseo lo mejor! 🤍';
         if (msg) txt += '\n\nMensaje: ' + msg;
+        if (miVoto()) txt += '\nMi voto: Team ' + (miVoto() === 'nino' ? 'Niño 💙' : 'Niña 💗');
         if (!usarHoja && !numWa) { avisar('Falta configurar el número de WhatsApp'); return; }
         if (usarWa) abrirWa(txt);
         if (!usarHoja) return;
@@ -1288,6 +1436,7 @@ a.regalo:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,0,0,.08)
     bautizo: '<path d="M14 31.5l4.6-2.6c1.9-3 6-3.4 8.4-.8 2.8-5.6 7.4-11.6 15.5-15.6-1.4 6.2-2.6 11.3-5.6 16.4 4.6.4 9-.6 13.6-3.4l-2.6 6.4 4.2 4.4c-7 1.8-12.6 4.4-19.6 3.8-6-.5-10.6-3.4-12.8-7.4z" fill="currentColor" stroke="none"/><path d="M15.6 33c-1.8 3-2.2 6.4-.8 10" stroke-width="1.6"/><g fill="currentColor" stroke="none"><ellipse cx="11.6" cy="37.2" rx="2.9" ry="1.3" transform="rotate(25 11.6 37.2)"/><ellipse cx="17.8" cy="39.6" rx="2.9" ry="1.3" transform="rotate(-30 17.8 39.6)"/><ellipse cx="12.2" cy="42.6" rx="2.7" ry="1.2" transform="rotate(30 12.2 42.6)"/></g>',
     comunion: '<circle cx="32" cy="12.5" r="4.5"/><path d="M21 21h22c0 11-4.5 15.5-11 15.5S21 32 21 21zM32 36.5V46M24 48.5h16" stroke-linejoin="round"/>',
     babyshower: '<path d="M25 27h14v18.5a4.5 4.5 0 0 1-4.5 4.5h-5a4.5 4.5 0 0 1-4.5-4.5zM27.5 27v-4h9v4M29.5 23c0-6 5-6 5 0M25 34h6M25 40h6" stroke-linejoin="round"/>',
+    revelacion: '<path d="M32 13c-8.5 0-14 6-14 13.5 0 8 8 13.5 12 16h4c4-2.5 12-8 12-16C46 19 40.5 13 32 13z" stroke-linejoin="round"/><path d="M30 42.5l2 3 2-3M32 45.5c-2 3 1 5-1 8"/><path d="M28.5 24a3.6 3.6 0 1 1 5 3.3c-1 .5-1.5 1.2-1.5 2.4" /><circle cx="32" cy="33.6" r=".6" fill="currentColor"/>',
     cumple: '<path d="M17 47h30V35H17zM20 35v-6h24v6M17 41c4 2.5 7.5 2.5 10 0s7.5-2.5 10 0 7.5 2.5 10 0M32 29v-7" stroke-linejoin="round"/><path d="M32 12.5c-3 3.2-2.4 6.5 0 6.5s3-3.3 0-6.5z" fill="currentColor" stroke="none"/>'
   };
   /** Ícono de la pestaña (y del acceso directo): dibujo de lo que se festeja en los colores del diseño;

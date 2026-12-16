@@ -94,7 +94,8 @@ window.NEGOCIO = {
     ['¿Cómo confirman mis invitados?', 'Desde la invitación, con un botón. En el paquete Premium las confirmaciones llegan solas a tu panel, donde ves quién va, cuántas personas y quién falta.'],
     ['¿Y los invitados que no usan internet?', 'Incluimos una versión en PDF para imprimir o mandar por WhatsApp, con su nombre y un código QR.'],
     ['¿Cómo pago?', 'Con un anticipo del {anticipo} por transferencia o depósito para apartar, y el resto al entregarte tu invitación.'],
-    ['¿Hacen baby shower?', 'Sí. Tenemos diseños especiales para baby shower (Globos y Cielo Tierno) con las mismas funciones: sobre, nombre de cada familia, confirmaciones y PDF.']
+    ['¿Hacen baby shower?', 'Sí. Tenemos diseños especiales para baby shower (Globos y Cielo Tierno) con las mismas funciones: sobre, nombre de cada familia, confirmaciones y PDF.'],
+    ['¿Y revelación de sexo?', 'Sí. Cada invitado vota Team Niño o Team Niña desde su invitación y ustedes ven el marcador en su panel. En el momento de la revelación tocan un botón y la invitación de todos cambia a “¡Es niño!” o “¡Es niña!”. La votación en vivo viene con las confirmaciones automáticas.']
   ]
 };
 
